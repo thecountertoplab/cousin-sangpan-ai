@@ -6,6 +6,8 @@ description: 상판연구소(대표 이원표) 전용 주방 상판·싱크볼·
 
 이 스킬은 **상판연구소 대표 이원표(`@the_countertop_lab_kr`)** 님의 주방 시공 사진·영상을 받아 **30초 세로형(1080×1920) 릴스 MP4 + 복사·붙여넣기용 캡션**을 제작해 **시공 현장명 파일명으로 Google Drive(`완성_릴스`)에 저장**하고, 승인 시 **YouTube Shorts로 자동 업로드**하며, **릴스·말투에 대한 모든 지적 사항을 즉시 GitHub(`thecountertoplab/cousin-sangpan-ai`)에 영구 반영**한다.
 
+- **프로젝트 기본 모델 기준**: `neon xhigh` (서브에이전트 호출 시에도 하위 티어 다운그레이드 금지, 항상 `inherit`로 `neon xhigh` 유지)
+
 ---
 
 ## 0-A. 공용 GitHub 최신 Push 확인 · 스킬 재작성 & 피드백 즉시 Push 원칙 (최우선 필수 규칙)

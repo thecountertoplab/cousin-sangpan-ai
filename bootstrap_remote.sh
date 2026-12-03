@@ -20,6 +20,11 @@ if [ -d "$BASE_DIR/fonts" ]; then
   cp -f "$BASE_DIR/fonts/"*.otf "$HOME/.local/share/fonts/" 2>/dev/null || true
 fi
 
+if [ -f "$BASE_DIR/AGENTS.md" ]; then
+  cp -f "$BASE_DIR/AGENTS.md" "$HOME/AGENTS.md"
+  cp -f "$BASE_DIR/AGENTS.md" "$HOME/GEMINI.md"
+fi
+
 SYNC_SCRIPT="$BASE_DIR/skills/countertop-reels/scripts/sync_github_skills.py"
 if [ -f "$SYNC_SCRIPT" ]; then
   echo "[bootstrap] 공용 GitHub 최신 Push 확인 및 우선순위 병합 실행 중..."

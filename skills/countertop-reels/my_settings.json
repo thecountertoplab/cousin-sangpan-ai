@@ -11,6 +11,10 @@
     "raw_media_id": "1m31JWlVW0bj4Tf8U1XfDDTtx4L0gMtFU"
   },
   "defaults": {
+    "default_model": "neon xhigh",
+    "ai_model": "neon",
+    "reasoning_effort": "xhigh",
+    "subagent_model": "inherit",
     "style": "cinema",
     "voice": "M3",
     "no_bgm": false
