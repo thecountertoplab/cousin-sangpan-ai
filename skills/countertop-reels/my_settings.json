@@ -1,0 +1,27 @@
+{
+  "_comment": "내 계정 고유 설정 파일입니다. 공용 GitHub(thecountertoplab/cousin-sangpan-ai)에서 최신 영상기법·새 연동을 가져와 스킬을 재작성할 때도 이 파일과 voice.md는 내 계정 설정을 최우선으로 보존합니다.",
+  "brand_name": "상판연구소",
+  "owner_name": "이원표",
+  "instagram_handle": "@the_countertop_lab_kr",
+  "service_area": "서울·경기·인천",
+  "target_customer": "싱크대 전체 철거 비용이 부담돼서 꼭 필요한 부분(상판·사각싱크볼·수전)만 깔끔하게 고쳐 새 주방처럼 쓰고 싶은 서울·경기·인천 집주인",
+  "drive_folders": {
+    "wonpyo_root_id": "1j7N2k882kLqYzmGzTMmBQpmryAczXK0m",
+    "completed_reels_id": "1Sj1zxqo0RrQvo-NRBoN2CB3dtUZ7bKr3",
+    "raw_media_id": "1m31JWlVW0bj4Tf8U1XfDDTtx4L0gMtFU"
+  },
+  "defaults": {
+    "style": "cinema",
+    "voice": "M3",
+    "no_bgm": false
+  },
+  "priority_policy": {
+    "tier_1_highest": "현재 대화에서 사용자가 직접 지시한 내용 (원하는 말투, 고객이 누구인지, 어디서 무엇을 시공했는지, 자재명, 협업 여부, 소요 기간)",
+    "tier_2_personal_settings": "내 계정에 저장된 개인화 파일 (voice.md, my_settings.json, ~/.claude/instagram/voice.md)",
+    "tier_3_github_latest": "공용 GitHub(thecountertoplab/cousin-sangpan-ai main)의 최신 영상기법, 렌더링 엔진, 검증 스크립트, 새로운 외부 연동"
+  },
+  "preserve_on_github_sync": [
+    "voice.md",
+    "my_settings.json"
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "title": "상판연구소 이원표 현장 — 실사 영상 스타일 + AFTER 클라이맥스 강조 30초 릴스 (V5.1 Cinema)",
+  "preview_timestamps": [1.5, 4.0, 7.6, 9.25, 11.2, 15.8, 18.6, 21.2, 28.0],
+  "voice": {
+    "engine": "supertonic",
+    "voice": "M3",
+    "speed": 1.24,
+    "steps": 16,
+    "pad_sec": 0.04
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "mode": "cinema_shot",
+      "img": "1795857631242.jpg",
+      "is_after": true,
+      "eyebrow": "상판연구소  ·  상판 · 싱크볼 · 수전 전문",
+      "title_lines": ["싱크대 다 안 뜯고", "상판 중심으로 바꿨습니다"],
+      "brand": "상판연구소",
+      "cam": {
+        "x0": 0.38, "x1": 0.62, "y0": 0.49, "y1": 0.48,
+        "z0": 1.08, "z1": 1.18,
+        "parallax_x": 26, "parallax_y": 8, "parallax_z": 16,
+        "pivot": 0.46, "rack_focus": 0.32, "focus_depth": 0.56,
+        "light_sheen": true, "handheld": 0.9, "ramp": "hero_glide"
+      },
+      "transition": "whip_right",
+      "tts": "싱크대 안 뜯고 바꾼 주방! 먼저 시공 전부터 볼까요?",
+      "beats": [
+        [0.0, 0.52, "싱크대 안 뜯고 바꾼 주방!"],
+        [0.52, 1.0, "먼저 시공 전부터 볼까요?"]
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "cinema_shot",
+      "img": "1795857631263.jpg",
+      "is_after": false,
+      "tag": "BEFORE 시공 전",
+      "label": "기존 주방 상태",
+      "cam": {
+        "x0": 0.45, "x1": 0.56, "y0": 0.50, "y1": 0.48,
+        "z0": 1.10, "z1": 1.20,
+        "parallax_x": 22, "parallax_y": 6, "parallax_z": 14,
+        "pivot": 0.45, "handheld": 1.0, "ramp": "hero_glide"
+      },
+      "transition": "whip_left",
+      "tts": "원래는 어둡고 답답한 옛날 주방이었거든요.",
+      "beats": [
+        [0.0, 1.0, "원래는 어둡고 답답한 옛날 주방이었거든요"]
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "cinema_shot",
+      "img": "1795857631444.jpg",
+      "is_after": false,
+      "tag": "BEFORE 시공 전",
+      "label": "회색 점박이 · 비스듬한 모서리",
+      "cam": {
+        "x0": 0.36, "x1": 0.58, "y0": 0.47, "y1": 0.49,
+        "z0": 1.10, "z1": 1.20,
+        "parallax_x": -24, "parallax_y": 8, "parallax_z": 15,
+        "pivot": 0.48, "handheld": 0.95, "ramp": "hero_glide"
+      },
+      "transition": "whip_right",
+      "tts": "회색 점박이 상판에 모서리까지 비스듬했죠.",
+      "beats": [
+        [0.0, 1.0, "회색 점박이 상판에 모서리까지 비스듬했죠"]
+      ]
+    },
+    {
+      "id": 4,
+      "mode": "cinema_shot",
+      "img": "1795857631540.jpg",
+      "is_after": false,
+      "tag": "BEFORE 시공 전",
+      "label": "좁고 둥근 옛날 싱크볼",
+      "cam": {
+        "x0": 0.56, "x1": 0.48, "y0": 0.47, "y1": 0.48,
+        "z0": 1.10, "z1": 1.25,
+        "parallax_x": 20, "parallax_y": 6, "parallax_z": 18,
+        "pivot": 0.50, "handheld": 1.0, "ramp": "ramp_in",
+        "punch_end": true
+      },
+      "transition": "zoom_punch",
+      "pad": 0.14,
+      "tts": "싱크볼도 좁고 둥글어서 설거지가 불편했어요.",
+      "beats": [
+        [0.0, 1.0, "싱크볼도 좁고 둥글어서 불편했어요"]
+      ]
+    },
+    {
+      "id": 5,
+      "mode": "cinema_shot",
+      "img": "1795857631172.jpg",
+      "is_after": true,
+      "tag": "AFTER 시공 후",
+      "label": "01 메인 · 하얀 90° 직각 상판",
+      "after_reveal": {
+        "eyebrow": "BEFORE  →  AFTER",
+        "title": "A F T E R",
+        "sub": "시공 후 · 메인 3곳 + 벽 타일 협업",
+        "t1": 0.44
+      },
+      "cam": {
+        "x0": 0.36, "x1": 0.56, "y0": 0.52, "y1": 0.50,
+        "z0": 1.16, "z1": 1.08,
+        "parallax_x": 28, "parallax_y": 9, "parallax_z": -16,
+        "pivot": 0.48, "warm_bloom": true, "light_sheen": true,
+        "handheld": 0.9, "ramp": "punch_out", "punch_start": true
+      },
+      "transition": "whip_left",
+      "tts": "자, 시공 후 애프터! 일 번 메인, 하얀 구십 도 직각 상판이 확 살죠?",
+      "beats": [
+        [0.0, 0.36, "AFTER · 지금부터 시공 후예요!"],
+        [0.36, 1.0, "01 메인 · 하얀 90° 직각 상판"]
+      ]
+    },
+    {
+      "id": 6,
+      "mode": "cinema_shot",
+      "img": "1795857631152.jpg",
+      "is_after": true,
+      "tag": "AFTER 시공 후",
+      "label": "기존 수납장 · 가스레인지 보존",
+      "cam": {
+        "x0": 0.58, "x1": 0.38, "y0": 0.48, "y1": 0.50,
+        "z0": 1.08, "z1": 1.17,
+        "parallax_x": -25, "parallax_y": 8, "parallax_z": 14,
+        "pivot": 0.48, "light_sheen": true, "handheld": 0.85, "ramp": "hero_glide"
+      },
+      "transition": "whip_right",
+      "tts": "멀쩡한 수납장이랑 가스레인지는 그대로 살렸어요.",
+      "beats": [
+        [0.0, 1.0, "멀쩡한 수납장과 가스레인지는 그대로 살렸어요"]
+      ]
+    },
+    {
+      "id": 7,
+      "mode": "cinema_shot",
+      "img": "1795857631115.jpg",
+      "is_after": true,
+      "tag": "AFTER 시공 후",
+      "label": "02 메인 · 넓고 깊은 네모 싱크볼",
+      "cam": {
+        "x0": 0.42, "x1": 0.58, "y0": 0.54, "y1": 0.50,
+        "z0": 1.08, "z1": 1.20,
+        "parallax_x": 28, "parallax_y": 10, "parallax_z": 18,
+        "pivot": 0.46, "rack_focus": 0.28, "focus_depth": 0.54,
+        "light_sheen": true, "handheld": 0.9, "ramp": "hero_glide"
+      },
+      "transition": "whip_left",
+      "tts": "이 번은 넓은 네모 싱크볼! 큰 냄비도 쑥 들어가요.",
+      "beats": [
+        [0.0, 0.48, "02 메인 · 넓고 깊은 네모 싱크볼"],
+        [0.48, 1.0, "큰 냄비도 편하게 씻는 깊이감"]
+      ]
+    },
+    {
+      "id": 8,
+      "mode": "cinema_shot",
+      "img": "1795857631133.jpg",
+      "is_after": true,
+      "tag": "AFTER 시공 후",
+      "label": "03 메인 · 깔끔한 무광 수도꼭지",
+      "cam": {
+        "x0": 0.45, "x1": 0.56, "y0": 0.36, "y1": 0.44,
+        "z0": 1.10, "z1": 1.22,
+        "parallax_x": -26, "parallax_y": 10, "parallax_z": 16,
+        "pivot": 0.44, "rack_focus": 0.28, "focus_depth": 0.52,
+        "light_sheen": true, "handheld": 0.85, "ramp": "hero_glide"
+      },
+      "transition": "whip_right",
+      "tts": "삼 번은 무광 수도꼭지! 물때가 덜 보여 관리가 편해요.",
+      "beats": [
+        [0.0, 0.46, "03 메인 · 깔끔한 무광 수도꼭지"],
+        [0.46, 1.0, "물때 덜 보여 관리가 편해요"]
+      ]
+    },
+    {
+      "id": 9,
+      "mode": "cinema_shot",
+      "img": "1795857631077.jpg",
+      "is_after": true,
+      "tag": "AFTER 시공 후",
+      "label": "파트너 협업 · 벽 타일 함께 교체",
+      "cam": {
+        "x0": 0.38, "x1": 0.62, "y0": 0.48, "y1": 0.50,
+        "z0": 1.08, "z1": 1.16,
+        "parallax_x": 24, "parallax_y": 7, "parallax_z": 12,
+        "pivot": 0.46, "light_sheen": true, "handheld": 0.85, "ramp": "hero_glide"
+      },
+      "transition": "whip_left",
+      "tts": "이번 집은 파트너 협업으로 벽 타일도 함께 맞췄어요.",
+      "beats": [
+        [0.0, 1.0, "이번 집은 협업으로 벽 타일도 함께 맞췄어요"]
+      ]
+    },
+    {
+      "id": 10,
+      "mode": "cinema_shot",
+      "img": "1795857630901.jpg",
+      "is_after": true,
+      "tag": "AFTER 시공 후",
+      "label": "도어 교체도 협업 가능",
+      "cam": {
+        "x0": 0.58, "x1": 0.42, "y0": 0.48, "y1": 0.49,
+        "z0": 1.18, "z1": 1.07,
+        "parallax_x": -26, "parallax_y": 8, "parallax_z": -16,
+        "pivot": 0.46, "light_sheen": true, "handheld": 0.85, "ramp": "hero_glide"
+      },
+      "transition": "dissolve",
+      "tts": "필요하시면 벽 타일이나 도어 교체도 파트너와 협업해 함께 진행해 드려요.",
+      "beats": [
+        [0.0, 0.48, "필요하시면 벽 타일·도어 교체도"],
+        [0.48, 1.0, "파트너와 협업해 함께 진행해 드려요"]
+      ]
+    },
+    {
+      "id": 11,
+      "mode": "editorial_outro",
+      "before_img": "1795857631263.jpg",
+      "after_img": "1795857631242.jpg",
+      "img": "1795857631242.jpg",
+      "top_left": "상판연구소  시공 요약",
+      "top_right": "BEFORE · AFTER",
+      "head1": "메인은 직접 시공,",
+      "head2": "필요하면 타일·도어도 함께.",
+      "desc": "상판·싱크볼·수전은 대표가 실측부터 마감까지 직접 책임집니다.",
+      "rows": [
+        ["주방 상판", "회색 점박이 비스듬한 모서리 → 하얀 90° 직각 상판"],
+        ["싱크볼", "좁고 둥근 옛날 볼 → 넓고 깊은 네모 싱크볼"],
+        ["수도꼭지", "오래된 기본 수전 → 물때 덜 보이는 무광 수도꼭지"],
+        ["협업 시공", "벽 타일 함께 교체 완료 · 도어 교체도 협업 가능"]
+      ],
+      "cta_title": "현장 사진으로 간편히 상담 받아보기",
+      "cta_sub": "댓글에 '상판' 남기거나 인스타 DM으로 편하게 보내주세요",
+      "brand_left": "상판연구소 · 대표 이원표",
+      "brand_right": "@the_countertop_lab_kr",
+      "tts": "상판, 볼, 수전은 대표가 직접 책임지고 타일·도어도 함께 협업해 드려요! 댓글에 상판 남겨 주세요.",
+      "pad": 0.16,
+      "beats": []
+    }
+  ]
+}

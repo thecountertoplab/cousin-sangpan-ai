@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Jake Schincariol
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+
+Korean adaptation (인스타 스킬 한국어판)
+
+Copyright (c) 2026 NEWRUN (뉴런)
+
+This Korean adaptation is based on instagram-agent-skill by Jake Schincariol
+(https://github.com/Jakeschincariol/instagram-agent-skill, commit d03c56b),
+used under the MIT License above. The SKILL.md instructions were translated and
+adapted for Korean-language Instagram accounts, and the tools were rewritten in
+Node.js from the original's described behaviour (no original code was copied).
+The new and changed parts are released under the same MIT License terms as above.
+
+이 한국어판은 Jake Schincariol의 instagram-agent-skill(MIT 라이선스)을 바탕으로
+뉴런 NEWRUN이 한국어 계정에 맞게 옮기고 고친 것입니다. 지침(SKILL.md)은 한국어로
+옮기고 고쳤고, 도구는 원본이 설명하는 동작을 참고해 Node.js로 새로 썼습니다(원본 코드는
+옮기지 않음). 새로 쓰거나 고친 부분도 위와 같은 MIT 라이선스 조건으로 나눕니다.
+위 원본 저작권 표시와 허락 문구는 이 묶음을 나누거나 고칠 때 함께 넣어 주세요.
