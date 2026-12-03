@@ -18,7 +18,7 @@ description: 상판연구소(대표 이원표) 전용 주방 상판·싱크볼·
    python3 ~/.gemini/skills/countertop-reels/scripts/sync_github_skills.py
    ```
 2. 실행 결과 JSON에서 `"status": "UPDATE_REQUIRED"`가 반환되면(공용 GitHub `main`에 내 스킬보다 더 최신 push가 존재함):
-   - 스크립트가 **내 개인 설정(`voice.md`, `my_settings.json`, `~/.claude/instagram/voice.md`)은 절대 덮어쓰지 않고 보존**한 상태로, **GitHub 최신 영상기법·렌더링 코드·검증기·새로운 연동(신규 스킬 포함)**을 병합하여 `/tmp/synced_skills_for_save/<스킬명>`에 준비한다.
+   - 스크립트가 **내 개인 설정(`voice.md`, `my_settings.json`, `~/.claude/instagram/voice.md`)은 절대 덮어쓰지 않고 보존**한 상태로, **GitHub 최신 영상기법·렌더링 코드·검증기·새로운 연동(신규 스킬 포함)**을 병합하여 `/home/antigravity/.cache/synced_skills_for_save/<스킬명>`에 준비한다.
    - 에이전트는 반환된 `changed_skills` 배열의 모든 항목에 대해 즉시 **`save_skill(skill_dir=item["skill_dir"], overwrite=True)`** 도구를 호출하여 **내 계정에 저장된 스킬을 최신 push 기준으로 재작성**한다.
 
 ### 2) 충돌 시 절대 우선순위 (내 지시 · 내 설정 > GitHub 최신 기술)

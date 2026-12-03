@@ -13,7 +13,7 @@
    - [이력 합집합 보존]: `reels_history/`는 GitHub 신규 이력과 내 로컬 이력을 합집합으로 병합한다.
 3. 병합된 스킬 디렉터리를 `~/.gemini/skills/`에 즉시 반영하고, Antigravity 에이전트가
    `save_skill(skill_dir=..., overwrite=True)`로 계정 스킬을 영구 재작성할 수 있도록
-   `/tmp/synced_skills_for_save/<skill_name>` 경로와 `changed_skills` 목록을 JSON으로 출력한다.
+   `/home/antigravity/.cache/synced_skills_for_save/<skill_name>` 경로와 `changed_skills` 목록을 JSON으로 출력한다.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ DEFAULT_REPO_SLUG = f"{DEFAULT_REPO_OWNER}/{DEFAULT_REPO_NAME}"
 DEFAULT_REPO_URL = f"https://github.com/{DEFAULT_REPO_SLUG}.git"
 DEFAULT_BRANCH = "main"
 DEFAULT_CHECKOUT_DIR = Path(f"/home/antigravity/{DEFAULT_REPO_OWNER}/{DEFAULT_REPO_NAME}")
-STAGED_SAVE_ROOT = Path("/tmp/synced_skills_for_save")
+STAGED_SAVE_ROOT = Path.home() / ".cache" / "synced_skills_for_save"
 
 PERSONAL_PROTECTED_FILES = ("voice.md", "my_settings.json")
 BINARY_SKIP_SUFFIXES = {".otf", ".ttf", ".mp4", ".mov", ".zip", ".enc"}
