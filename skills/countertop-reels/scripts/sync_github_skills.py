@@ -241,6 +241,25 @@ def main(argv: list[str] | None = None) -> int:
     checked_out_sha = ensure_latest_checkout(repo_dir, args.repo_url, args.branch)
     fonts_installed = install_fonts(repo_dir)
 
+    # 원격 커밋에서 직접 수정된 파일(예: 말투 지적으로 GitHub에 push된 voice.md)은 GitHub 최신본을 우선 적용!
+    github_modified_personal: set[str] = set()
+    if local_sha and local_sha != checked_out_sha:
+        try:
+            diff_out = subprocess.check_output(
+                ["git", "-C", str(repo_dir), "diff", "--name-only", local_sha, checked_out_sha],
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            for line in diff_out.splitlines():
+                rel_line = line.strip()
+                for fname in PERSONAL_PROTECTED_FILES:
+                    if rel_line == f"skills/countertop-reels/{fname}":
+                        github_modified_personal.add(fname)
+        except Exception:
+            pass
+    for fname in github_modified_personal:
+        preserved_personal.pop(fname, None)
+
     repo_skills_dir = repo_dir / "skills"
     if not repo_skills_dir.is_dir():
         raise RuntimeError(f"GitHub 저장소에 skills 디렉터리가 없습니다: {repo_skills_dir}")
@@ -307,7 +326,9 @@ def main(argv: list[str] | None = None) -> int:
     # ~/.claude/instagram/voice.md도 기존 사용자 파일이 없을 때만 채움 (사용자 설정 보존)
     claude_voice = Path.home() / ".claude" / "instagram" / "voice.md"
     final_voice = gemini_skills / "countertop-reels" / "voice.md"
-    if final_voice.is_file() and (args.overwrite_personal or not claude_voice.is_file()):
+    if final_voice.is_file() and (
+        args.overwrite_personal or ("voice.md" in github_modified_personal) or not claude_voice.is_file()
+    ):
         claude_voice.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(final_voice, claude_voice)
 

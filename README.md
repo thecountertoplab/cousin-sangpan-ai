@@ -10,21 +10,24 @@
 
 - **더 최신 Push가 있을 때 자동 스킬 재작성**:
   - 원격 `main`에 로컬(`SYNC_STATE.json`)보다 최신 커밋이 있으면, 최신 코드를 내려받아 병합한 뒤 Antigravity의 `save_skill(..., overwrite=True)`로 계정 스킬을 재작성합니다.
+- **릴스 자체 · 말투 자체 지적 시 즉시 수정 & GitHub 필수 반영 원칙**:
+  - 어떤 작업 중이든 **릴스 자체**(자막·레이아웃·전환·크롭·음성 등)나 **말투 자체**(어미·어휘·금지어·캡션/대본 톤 등)에 대한 지적이 있으면, 해당 원천 파일(`voice.md`, `render_cinema_reel.py`, `render_reel.py`, `auto_reel.py`, `SKILL.md` 등)을 즉시 수정하고 **반드시 `thecountertoplab/cousin-sangpan-ai`에 commit & push** + `save_skill` 동기화합니다.
 - **절대 우선순위 (충돌 시 기준)**:
   1. **내 직접 지시 (1순위 · 최우선)**: 이번 대화에서 지시한 **내가 원하는 말투, 고객이 누구인지, 어디서 무엇을 시공했는지(지역·아파트·자재·협업·기간·서비스)**는 어떤 기본값보다 우선합니다.
-  2. **내 계정 고유 설정 (2순위 · 항상 보존)**: 내 계정에 저장된 `skills/countertop-reels/voice.md`, `skills/countertop-reels/my_settings.json`, `~/.claude/instagram/voice.md`는 GitHub 동기화 시 덮어쓰지 않고 보존합니다.
-  3. **GitHub 최신 기술·연동 (3순위 · 자동 최신화)**: 새로운 **영상 기법(`render_cinema_reel.py`, `render_reel.py`, `auto_reel.py`), 검증 스크립트(`*.js`), 새로운 외부 연동(`publish_reel.py`, `social-publish` 등)**은 항상 GitHub `main`의 최신 push를 따릅니다.
+  2. **내 계정 고유 설정 (2순위 · 항상 보존)**: `skills/countertop-reels/voice.md`, `skills/countertop-reels/my_settings.json` (단, 피드백으로 GitHub에 새로 push된 경우 최신 push본 적용).
+  3. **GitHub 최신 기술·연동 (3순위 · 자동 최신화)**: 새로운 영상 기법(`render_cinema_reel.py`, `render_reel.py`, `auto_reel.py`), 검증 스크립트(`*.js`), 외부 연동(`social-publish`)은 항상 GitHub `main`의 최신 push를 따릅니다.
 
 ---
 
-## 2. 저장소 · 미디어 분리 원칙
+## 2. 저장소 · 미디어 분리 및 배포 원칙
 
-| 구분 | 저장 위치 | 포함 항목 |
+| 구분 | 저장 위치 | 동작 원칙 |
 | --- | --- | --- |
-| **코드 · 스킬 · 캡션 이력** | **GitHub (`thecountertoplab/cousin-sangpan-ai`)** | Python/JS 스크립트, `SKILL.md` 16종, `fonts/`, `reels_history/<현장>/caption.txt`, `spec.json`, `meta.json` |
-| **실제 영상 · 현장 사진** | **Google Drive (`이원표/완성_릴스`, `이원표/현장_원본`) + Instagram** | 현장 원본 사진/영상(`.jpg`, `.heic`, `.mov`), 완성 릴스(`.mp4`) |
+| **코드 · 말투 · 스킬 · 캡션 이력** | **GitHub (`thecountertoplab/cousin-sangpan-ai`)** | 스크립트, `voice.md`, `SKILL.md` 16종, `fonts/`, `reels_history/<현장>/caption.txt`, `spec.json` (지적 수정 시 즉시 push) |
+| **완성 결과물 자동 저장** | **Google Drive (`이원표/완성_릴스`)** | 사진 업로드 시 시공 현장명 파일명(`상판연구소_날짜_현장명_특징_릴스_1080p.mp4` + `_캡션.txt`)으로 결과물만 딱 저장 (인스타그램 자동 업로드는 하지 않음) |
+| **유튜브 쇼츠 자동 업로드** | **YouTube Shorts (`social-publish`)** | 매번 완료 시 `"유튜브에도 자동으로 올릴까요?"` 질문 → `"올려"` 승인 시 AES-256-GCM 암호화 금고 OAuth로 자동 업로드 |
 
-> `.gitignore`에 의해 `.mp4`, `.mov`, `.jpg`, `.heic`, 인증 파일(`.env`, `.enc`, `*secret*`)은 GitHub에 절대 올라가지 않으며, 반대로 Google Drive(`이원표` 폴더)에는 코딩 파일을 두지 않고 실제 영상·사진만 보관합니다.
+> `.gitignore`에 의해 `.mp4`, `.mov`, `.jpg`, `.heic`, 인증 파일(`.env`, `.enc`, `*secret*`)은 GitHub에 절대 올라가지 않으며, 반대로 Google Drive(`이원표` 폴더)에는 코딩 파일을 두지 않고 실제 영상·사진·캡션 결과물만 보관합니다.
 
 ---
 

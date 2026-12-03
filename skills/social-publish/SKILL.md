@@ -1,42 +1,39 @@
 ---
 name: social-publish
-description: 완성된 릴스·쇼츠 MP4 영상과 캡션을 AES-256-GCM 암호화 금고에 저장된 공식 API 인증(YouTube Data API v3 + Meta Instagram Graph API)을 사용해 유튜브 쇼츠와 인스타그램 릴스에 안전하게 자동 업로드하는 스킬. "유튜브 올려줘", "인스타 올려줘", "올려줘", "유튜브 연동", "인스타 자동 업로드 설정", "연동 상태 확인해줘" 요청 시 사용한다.
+description: 완성된 릴스·쇼츠 MP4 영상과 캡션을 시공 현장명 파일명으로 구글 드라이브(완성_릴스)에 저장하고, 사용자가 "올려"라고 승인하면 AES-256-GCM 암호화 금고에 저장된 공식 YouTube Data API v3 인증으로 유튜브 쇼츠(YouTube Shorts)에 자동 업로드하는 스킬. "올려", "유튜브 올려줘", "유튜브 연동", "연동 상태 확인해줘" 요청 시 사용한다. (인스타그램 자동 업로드는 하지 않음)
 ---
-# 유튜브 쇼츠 · 인스타그램 릴스 암호화 자동 업로드 스킬 (`social-publish`)
+# 구글 드라이브 현장명 저장 & 유튜브 쇼츠 암호화 자동 업로드 스킬 (`social-publish`)
 
-완성된 세로형 릴스·쇼츠 MP4(`1080x1920`)와 캡션을 **구글·메타 공식 API**로 **유튜브 쇼츠(YouTube Shorts)** 및 **인스타그램 릴스(Instagram Reels)**에 안전하게 게시합니다.
+완성된 세로형 릴스·쇼츠 MP4(`1080x1920`)와 캡션을 **시공 현장명 파일명으로 구글 드라이브(`완성_릴스`)에 저장**하고, 사용자가 승인하면 **구글 공식 YouTube Data API v3**로 **유튜브 쇼츠(YouTube Shorts)**에 안전하게 자동 게시합니다.
 
 ---
 
-## 1. 절대 지켜야 할 보안 · 안전 원칙
+## 1. 절대 지켜야 할 운영 · 보안 원칙
 
-1. **선(先) 검수 · 후(後) 업로드 원칙 (무단 즉시 게시 금지)**:
-   - 릴스를 방금 제작한 직후에는 **절대 묻지 않고 바로 업로드하지 않는다.**
-   - 반드시 완성된 MP4 영상과 캡션을 사용자에게 먼저 보여주고, **`{{시공 기간}}` 같은 미완성 빈칸이 없는지 확인**한 뒤, 사용자가 **`"올려줘"` / `"유튜브랑 인스타 올려줘"` / `"유튜브만 올려줘"`**처럼 승인했을 때만 `publish` 명령을 실행한다.
-   - 코드 차원에서도 `{{...}}` 빈칸이 남아 있으면 업로드가 자동 차단된다.
-2. **비밀번호 · 인증키 채팅창 평문 입력 유도 금지 & AES-256-GCM 이중 암호화**:
-   - 절대 사용자에게 비밀번호, 토큰, 클라이언트 시크릿을 채팅 메시지로 치라고 요구하지 않는다.
-   - 새 시크릿 입력이 필요할 때는 반드시 `<credential-card kind="raw_secret" ...></credential-card>` 보안 입력 카드를 단독 줄에 출력해 안전하게 환경변수로 주입받는다.
-   - 모든 토큰은 `REELS_VAULT_KEY`(PBKDF2-HMAC-SHA256 600,000회 + AES-256-GCM)로 암호화되어 `.vault/social_credentials.enc`(`0600` 권한) 및 비공개 구글 드라이브(`.reels_vault_encrypted/social_credentials.enc`)에 백업된다(절대 `share --type anyone` 금지).
-   - `status` 등 어떤 출력에서도 원본 토큰·시크릿 문자열을 절대 화면에 출력하지 않는다.
+1. **인스타그램 자동 게시 안 함**:
+   - 인스타그램에는 절대 자동 업로드하지 않는다. 인스타용 결과물은 구글 드라이브(`완성_릴스`, 폴더 ID: `1Sj1zxqo0RrQvo-NRBoN2CB3dtUZ7bKr3`)에 **시공 현장명이 들어간 파일명**으로 깔끔하게 저장만 해 둔다.
+2. **매번 완료 시 `"유튜브에도 자동으로 올릴까요?"` 질문 필수 → `"올려"` 승인 후 업로드**:
+   - 릴스 제작 및 구글 드라이브 저장을 마친 직후에는 **절대 묻지 않고 바로 유튜브에 올리지 않는다.**
+   - 반드시 마지막에 **`"유튜브에도 자동으로 올릴까요?"`**라고 묻고, 사용자가 **`"올려"` / `"응"` / `"올려줘"` / `"네"`**라고 답했을 때만 `publish --targets youtube` 명령을 실행한다.
+   - 캡션에 `{{시공 기간}}` 같은 미완성 빈칸이 남아 있으면 업로드 전에 먼저 채우거나 자연스럽게 다듬어 빈칸 채로 올라가지 않게 한다(코드에서도 `{{...}}` 빈칸 자동 차단).
+3. **비밀키 평문 입력 금지 & AES-256-GCM 이중 암호화**:
+   - 절대 사용자에게 비밀번호·시크릿을 채팅창에 치라고 하지 않으며, `<credential-card kind="raw_secret" ...></credential-card>` 보안 카드로만 입력받는다.
+   - 유튜브 OAuth 토큰은 `REELS_VAULT_KEY` 기반 `AES-256-GCM`(PBKDF2 600,000회)으로 암호화되어 로컬 `.vault/social_credentials.enc` 및 비공개 구글 드라이브(`.reels_vault_encrypted/social_credentials.enc`)에 자동 백업·복원된다(절대 외부 공개 공유 금지).
 
 ---
 
 ## 2. 새 대화창(모바일 Antigravity Remote 등) 자동 준비
 
-새 가상머신에서도 이 스킬에 번들된 스크립트 5종을 꺼내 바로 실행할 수 있다.
-
-1. 로컬에 `/home/antigravity/kitchen-reels-project/publisher/publish_reel.py`가 없으면 `get_skill_resources`로 아래 5개 파일을 `/tmp/social_publish/scripts/`에 내려받는다:
+1. 로컬에 `/home/antigravity/kitchen-reels-project/publisher/publish_reel.py`가 없으면 `get_skill_resources`로 아래 파일들을 `/tmp/social_publish/scripts/`에 내려받는다:
    - `scripts/vault.py`
    - `scripts/caption_formatter.py`
    - `scripts/youtube_uploader.py`
    - `scripts/instagram_uploader.py`
    - `scripts/publish_reel.py`
-2. 필수 패키지(`requests`, `cryptography`) 확인:
+2. 필수 패키지 확인:
    ```bash
    python3 -c "import requests, cryptography" 2>/dev/null || pip install -q requests cryptography
    ```
-3. `publish_reel.py`는 로컬 금고가 없을 때 자동으로 `gdrive readonly`를 통해 구글 드라이브의 암호화된 `social_credentials.enc`를 내려받고 `REELS_VAULT_KEY`로 메모리상에서만 복호화한다.
 
 ---
 
@@ -44,55 +41,38 @@ description: 완성된 릴스·쇼츠 MP4 영상과 캡션을 AES-256-GCM 암호
 
 (`PUB_SCRIPT`는 `/home/antigravity/kitchen-reels-project/publisher/publish_reel.py` 또는 내려받은 `scripts/publish_reel.py`)
 
-### A. 연동 상태 점검 (`status`)
+### A. 시공 현장명 파일명으로 구글 드라이브(`완성_릴스`) 저장 (`save-drive`)
+사용자의 메시지·폴더명·파일명·메모에서 **어디서 시공했는지(지역·아파트·현장명)**와 **핵심 자재/시공 포인트**를 파악해 실행한다:
 ```bash
-python3 "$PUB_SCRIPT" status
-```
-
-### B. 최초 1회 연동 또는 토큰 갱신 (`setup` / `yt-finish-auth`)
-사용자가 `<credential-card>`에 키를 저장한 뒤 실행:
-```bash
-# 환경변수(REELS_VAULT_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, IG_ACCESS_TOKEN, IG_APP_ID, IG_APP_SECRET)를 읽어 암호화 금고 저장 + 드라이브 백업
-python3 "$PUB_SCRIPT" setup
-```
-- 유튜브 `refresh_token`이 아직 없으면 `setup` 결과의 `next_steps`에 **구글 공식 1회 승인 URL**이 출력된다.
-- 사용자에게 해당 링크를 클릭해 채널 승인 후, 주소창에 뜬 `http://localhost:8080/?code=...` 주소(또는 코드)를 알려달라고 안내한 뒤 아래 명령으로 마무리한다:
-```bash
-python3 "$PUB_SCRIPT" yt-finish-auth --code "<승인_후_URL_또는_코드>"
-```
-
-### C. 업로드 직전 사전 점검 (`dry-run`)
-```bash
-python3 "$PUB_SCRIPT" dry-run \
+python3 "$PUB_SCRIPT" save-drive \
   --video "<완성_릴스.mp4>" \
   --caption-file "<완성_캡션.txt>" \
-  --privacy public
+  --site "인천에코메트로" \
+  --feature "크리스탈베이지"
 ```
-- 영상 해상도(`1080x1920`), 길이, 코덱, `{{시공 기간}}` 빈칸 여부, 자동 변환된 유튜브 쇼츠 제목(`#Shorts` 포함, 100자 이내) 및 인스타 캡션을 검증한다.
+- 생성되는 파일명 형식:
+  - `상판연구소_{YYYYMMDD}_{시공현장명}_{특징}_릴스_1080p.mp4`
+  - `상판연구소_{YYYYMMDD}_{시공현장명}_{특징}_릴스_캡션.txt`
+- 만약 사용자가 사진만 올리고 시공 장소를 아직 안 알려줬다면, 우선 저장한 뒤 *"어느 현장(동네/아파트) 시공인가요? 알려주시면 드라이브 파일명에 반영해 둘게요. 유튜브에도 자동으로 올릴까요?"*라고 묻고 답변을 받아 `gdrive mutate rename`으로 파일명을 맞춰 준다.
 
-### D. 사용자 승인("올려줘") 후 실제 업로드 (`publish`)
+### B. 사용자가 `"올려"`라고 답했을 때 유튜브 쇼츠 자동 업로드 (`publish`)
 ```bash
-# 유튜브 쇼츠 + 인스타그램 릴스 동시 전체공개 업로드
 python3 "$PUB_SCRIPT" publish \
   --video "<완성_릴스.mp4>" \
   --caption-file "<완성_캡션.txt>" \
-  --targets both \
+  --targets youtube \
   --privacy public
 ```
-- 유튜브만 올릴 때: `--targets youtube`
-- 인스타만 올릴 때: `--targets instagram`
-- 유튜브 비공개/일부공개 테스트 시: `--privacy unlisted` 또는 `--privacy private`
-- 업로드가 완료되면 반환된 **유튜브 쇼츠 링크(`shorts_url`)**와 **인스타그램 릴스 링크(`permalink`)**를 사용자에게 깔끔하게 전달한다.
+- 업로드 완료 시 반환된 **유튜브 쇼츠 링크(`shorts_url`)**와 제목을 깔끔하게 알려 준다.
 
----
+### C. 최초 1회 유튜브 OAuth 연동 (`setup` / `yt-finish-auth` / `status`)
+```bash
+# 연동 상태 점검 (원본 토큰 노출 없음)
+python3 "$PUB_SCRIPT" status
 
-## 4. 필요한 보안 환경변수 목록 (`<credential-card kind="raw_secret">`)
+# REELS_VAULT_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET 암호화 저장 + 1회 승인 URL 발급
+python3 "$PUB_SCRIPT" setup
 
-- `REELS_VAULT_KEY`: 암호화 금고 마스터 비밀번호 (사용자 지정 8자 이상 암호문구 — 필수)
-- 유튜브 공식 연동 (YouTube Data API v3, 데스크톱 OAuth 클라이언트):
-  - `YOUTUBE_CLIENT_ID`: Google Cloud OAuth 클라이언트 ID
-  - `YOUTUBE_CLIENT_SECRET`: Google Cloud OAuth 클라이언트 보안 비밀번호
-- 인스타그램 공식 연동 (Meta Graph API — 프로페셔널 계정 + Facebook 페이지 연결 권장):
-  - `IG_ACCESS_TOKEN`: Meta Graph API 액세스 토큰 (`EAA...` 권장 — 로컬 MP4 직접 전송 지원)
-  - `IG_APP_ID`: (권장) Meta 앱 ID — 입력 시 단기 토큰을 **무기한 영구 페이지 토큰**으로 자동 승격
-  - `IG_APP_SECRET`: (권장) Meta 앱 시크릿 코드 — 무기한 토큰 자동 승격용
+# 사용자가 구글 승인 후 주소창의 http://localhost:8080/?code=... URL(또는 코드)을 전달하면 최종 연동 완료
+python3 "$PUB_SCRIPT" yt-finish-auth --code "<승인_후_URL_또는_코드>"
+```
